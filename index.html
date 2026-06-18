@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#14381f" />
+  <title>Cinghiale Hunter PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="topbar">
+      <div><b>Livello</b> <span id="level">1</span></div>
+      <div><b>Vita</b> <span id="hp">100</span></div>
+      <div><b>Colpi</b> <span id="ammo">6</span></div>
+      <div><b>Cinghiali</b> <span id="kills">0</span>/<span id="target">5</span></div>
+    </div>
+
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <div id="message">
+      <h1>Cinghiale Hunter</h1>
+      <p>Muovi il cacciatore, evita le cariche dei cinghiali e porta i cinghiali abbattuti alla jeep.</p>
+      <button id="startBtn">Inizia partita</button>
+    </div>
+
+    <div id="controls">
+      <div class="pad">
+        <button data-move="up">▲</button>
+        <div>
+          <button data-move="left">◀</button>
+          <button data-move="down">▼</button>
+          <button data-move="right">▶</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="shootBtn">SPARA</button>
+        <button id="reloadBtn">RICARICA</button>
+        <button id="runBtn">CORRI</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
