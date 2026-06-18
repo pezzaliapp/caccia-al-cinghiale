@@ -2,45 +2,43 @@
 <html lang="it">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <meta name="theme-color" content="#14381f" />
-  <title>Cinghiale Hunter PWA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Boar Hunter Adventure</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#1f3d2b" />
 </head>
 <body>
   <div id="app">
-    <div id="topbar">
-      <div><b>Livello</b> <span id="level">1</span></div>
-      <div><b>Vita</b> <span id="hp">100</span></div>
-      <div><b>Colpi</b> <span id="ammo">6</span></div>
-      <div><b>Cinghiali</b> <span id="kills">0</span>/<span id="target">5</span></div>
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <div id="hud">
+      <div class="panel">
+        <div><b>Livello</b> <span id="level">1</span></div>
+        <div><b>Vita</b> <span id="hp">100</span></div>
+        <div><b>Munizioni</b> <span id="ammo">6/6</span></div>
+      </div>
+      <div class="panel right">
+        <div><b>Cinghiali</b> <span id="kills">0</span>/<span id="target">4</span></div>
+        <div><b>Sul cofano</b> <span id="loaded">0</span></div>
+        <div><b>Punti</b> <span id="score">0</span></div>
+      </div>
     </div>
 
-    <canvas id="game" width="960" height="540"></canvas>
-
-    <div id="message">
-      <h1>Cinghiale Hunter</h1>
-      <p>Muovi il cacciatore, evita le cariche dei cinghiali e porta i cinghiali abbattuti alla jeep.</p>
-      <button id="startBtn">Inizia partita</button>
+    <div id="message" class="message show">
+      <h1>Boar Hunter Adventure</h1>
+      <p>Muoviti con il joystick. Mira trascinando a destra. Spara con il pulsante rosso.</p>
+      <p>Porta i cinghiali abbattuti alla jeep per completare il livello.</p>
+      <button id="startBtn">Inizia</button>
     </div>
 
     <div id="controls">
-      <div class="pad">
-        <button data-move="up">▲</button>
-        <div>
-          <button data-move="left">◀</button>
-          <button data-move="down">▼</button>
-          <button data-move="right">▶</button>
-        </div>
-      </div>
-      <div class="actions">
-        <button id="shootBtn">SPARA</button>
-        <button id="reloadBtn">RICARICA</button>
-        <button id="runBtn">CORRI</button>
-      </div>
+      <div id="joy" class="stick"><div></div></div>
+      <div id="aim" class="stick aim"><div></div></div>
+      <button id="shoot">●</button>
+      <button id="reload">R</button>
     </div>
   </div>
-  <script src="game.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
